@@ -124,6 +124,8 @@ window.API_URL = 'https://script.google.com/macros/s/AKfycbwCLIBXf6us1qhj-F1BVNx
 function startApp(BOOT) {
 document.title = BOOT.brand.nome + ' - Confirmação do pedido';
   const B = BOOT;
+  // Base de acrílico só aparece quando o link foi gerado com base no pedido.
+  const SUPS = Object.assign({}, B.superficies, B.baseFixa ? { 'Base de acrílico': 'Incluída no pedido' } : {});
   document.documentElement.style.setProperty('--brand', B.brand.cor);
   const COLOR_HEX = { 'Amarelo': '#FFD400', 'Azul': '#1E5BFF', 'Branco Frio': '#EAF4FF', 'Branco Quente/Morno': '#FFD9A0', 'Cyano': '#00E5FF',
     'Laranja': '#FF7A00', 'Rosa': '#FF4FA3', 'Roxo': '#8A2BE2', 'Verde': '#22DD55', 'Vermelho': '#FF2A2A',
@@ -286,8 +288,7 @@ document.title = BOOT.brand.nome + ' - Confirmação do pedido';
     if (n.cores.length > 1) h += '<label class="f">Onde vai cada cor? *</label><textarea data-n="' + i + '" data-f="coresOnde" placeholder="Ex.: letras em Rosa, contorno do coração em Branco Frio">' + esc(n.coresOnde) + '</textarea>' + errHtml('n' + i + 'onde');
 
     h += '<div class="q">2. A placa vai ser fixada em qual superfície? *</div><div class="opts">' +
-      Object.keys(B.superficies).map(s => '<button type="button" class="opt' + (n.superficie === s ? ' on' : '') + '" data-act="sup" data-i="' + i + '" data-v="' + esc(s) + '"><span>' + esc(s) + '</span><small>' + esc(B.superficies[s]) + '</small></button>').join('') + '</div>' + errHtml('n' + i + 'sup');
-    if (n.superficie === 'Tem Base') h += '<div class="warn">A base tem valor extra, que será incluído no orçamento.</div>';
+      Object.keys(SUPS).map(s => '<button type="button" class="opt' + (n.superficie === s ? ' on' : '') + '" data-act="sup" data-i="' + i + '" data-v="' + esc(s) + '"><span>' + esc(s) + '</span><small>' + esc(SUPS[s]) + '</small></button>').join('') + '</div>' + errHtml('n' + i + 'sup');
     if (n.superficie === 'Madeira Ripada') h += '<label class="f">Espaçamento entre as ripas *</label><input type="text" data-n="' + i + '" data-f="ripaEspaco" value="' + esc(n.ripaEspaco) + '" placeholder="Ex.: 2 cm">' + errHtml('n' + i + 'ripa');
 
     h += '<div class="q">3. Olhando a placa de frente, por onde o fio deve sair? * <small>(o lado onde estará a tomada)</small></div>' + fioPicker(n, i) +
@@ -361,7 +362,7 @@ document.title = BOOT.brand.nome + ' - Confirmação do pedido';
   }
 
   function endTxt(e) { return [e.logradouro + ', ' + e.numero + (e.complemento ? ' - ' + e.complemento : ''), e.bairro, e.cidade + '/' + e.uf, 'CEP ' + e.cep].filter(x => x.trim()).join(', '); }
-  function supTxt(n) { return n.superficie + ' (' + B.superficies[n.superficie] + ')' + (n.superficie === 'Madeira Ripada' ? ', espaçamento ' + n.ripaEspaco : ''); }
+  function supTxt(n) { return n.superficie + ' (' + SUPS[n.superficie] + ')' + (n.superficie === 'Madeira Ripada' ? ', espaçamento ' + n.ripaEspaco : ''); }
 
   function renderReview() {
     const f = S.fat;

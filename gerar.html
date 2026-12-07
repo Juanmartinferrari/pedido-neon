@@ -41,6 +41,12 @@
       <option value="Entrega">Entrega/Envio (cliente informa o endereço)</option>
       <option value="Instalação">Instalação (cliente informa o endereço)</option>
     </select>
+    <label>Base de acrílico *</label>
+    <select id="base">
+      <option value="">Selecione</option>
+      <option value="Não">Não tem base</option>
+      <option value="Sim">Tem base (aparece como opção para o cliente)</option>
+    </select>
     <label>Nome do cliente / empresa (para a mensagem)</label>
     <input id="cliente" placeholder="Ex.: Café Aurora">
     <button class="btn" id="gerar">Gerar link</button>
@@ -110,8 +116,9 @@ loadBoot('&gerar=1', function (BOOT) {
   });
   $('gerar').addEventListener('click', () => {
     $('err').textContent = '';
-    const d = { marca: sel.value, orc: $('orc').value.trim(), projeto: $('projeto').value.trim(), whatsapp: $('whatsapp').value.trim(), entrega: $('entrega').value, cliente: $('cliente').value.trim() };
+    const d = { marca: sel.value, orc: $('orc').value.trim(), projeto: $('projeto').value.trim(), whatsapp: $('whatsapp').value.trim(), entrega: $('entrega').value, base: $('base').value, cliente: $('cliente').value.trim() };
     if (!d.orc || !d.projeto || d.whatsapp.replace(/\D/g, '').length < 10) { $('err').textContent = 'Preencha orçamento, projeto e WhatsApp com DDD.'; return; }
+    if (!d.base) { $('err').textContent = 'Diga se o pedido tem base de acrílico.'; return; }
     $('gerar').disabled = true; $('gerar').textContent = 'Gerando...';
     google.script.run.withSuccessHandler(r => {
       $('gerar').disabled = false; $('gerar').textContent = 'Gerar link';
