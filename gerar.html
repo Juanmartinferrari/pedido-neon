@@ -123,7 +123,7 @@ loadBoot('&gerar=1', function (BOOT) {
     google.script.run.withSuccessHandler(r => {
       $('gerar').disabled = false; $('gerar').textContent = 'Gerar link';
       $('link').value = r.url;
-      $('msg').value = 'Olá' + (d.cliente ? ', ' + d.cliente : '') + '! Para darmos sequência ao seu pedido (orçamento ' + d.orc + ', ' + d.projeto + '), preciso que você confirme seus dados de faturamento e as características do neon neste formulário rápido:\n\n' +
+      $('msg').value = 'Para darmos sequência ao seu pedido (orçamento ' + d.orc + ', ' + d.projeto + '), preciso que você confirme seus dados de faturamento e as características do neon neste formulário rápido:\n\n' +
         r.url + '\n\nLeva poucos minutos. Antes de enviar, você revisa tudo e recebe uma cópia por e-mail. Essas informações vão para a nossa ordem de fabricação e para a nota fiscal.\n\nQualquer dúvida, é só chamar!';
       $('res').style.display = 'block';
     }).withFailureHandler(e => {
