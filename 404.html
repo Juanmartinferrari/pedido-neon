@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Confirmação do pedido</title>
+<style>body{margin:0;background:#0f0f14;color:#a3a3b5;font:16px Arial,sans-serif;text-align:center;padding:60px 14px}</style>
+</head><body><p>Abrindo o formulário...</p>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwCLIBXf6us1qhj-F1BVNx2SPsZOIiWiPRf3g3U7Dn63m-AZmBky9G2csiBilsvPGg/exec';
+  var DOM = { neon: 'https://formulario.theneonstore.com.br', tango: 'https://formulario.tangocomunicacaovisual.com.br' };
+  var q = new URLSearchParams(location.search), s = location.search;
+  function go(marca, path) { location.replace((DOM[marca] || DOM.neon) + path + s); }
+  if (q.get('form') === 'instalacao' || !q.get('id')) return go((q.get('marca') || 'neon').toLowerCase(), q.get('id') ? '/escopo/' : (q.get('form') === 'instalacao' ? '/instalacao/' : '/escopo/'));
+  var done = false;
+  var t = setTimeout(function () { if (!done) { done = true; go('neon', '/escopo/'); } }, 8000);
+  fetch(API + '?id=' + encodeURIComponent(q.get('id')) + '&api=1', { credentials: 'omit', redirect: 'follow' })
+    .then(function (r) { return r.json(); })
+    .then(function (b) { if (!done) { done = true; clearTimeout(t); go(b.marca, '/escopo/'); } })
+    .catch(function () { if (!done) { done = true; clearTimeout(t); go('neon', '/escopo/'); } });
+})();
+</script></body></html>
